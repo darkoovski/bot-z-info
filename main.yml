@@ -1,0 +1,24 @@
+name: Codzienny Reporter
+
+on:
+  schedule:
+    - cron: '0 7 * * *' # To jest 08:00 rano czasu polskiego (UTC+1)
+  workflow_dispatch: # To doda przycisk "Uruchom teraz" w panelu Actions
+
+jobs:
+  run-bot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Instalacja Pythona
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.9'
+      - name: Instalacja bibliotek
+        run: pip install -r requirements.txt
+      - name: Start bota
+        env:
+          GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          CHAT_ID: ${{ secrets.CHAT_ID }}
+        run: python bot.py
